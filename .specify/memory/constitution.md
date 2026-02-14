@@ -1,50 +1,98 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+==================
+Version change: (none) → 1.0.0
+Modified principles: N/A (initial creation)
+Added sections: Development Workflow, Quality Gates
+Removed sections: N/A
+Templates: plan-template.md ✅ (Constitution Check gate aligns), spec-template.md ✅, tasks-template.md ✅
+Follow-up TODOs: None
+-->
+
+# Uberall Product Development Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Customer Value First
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Every feature MUST trace to measurable customer outcomes. Prioritize what helps
+multi-location brands and franchise networks succeed. Avoid internal or
+organizational-only work that does not directly serve customers.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: Uberall serves 1000+ enterprise brands managing 1.3M+ locations.
+Development effort must deliver tangible value to these customers.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Enterprise Reliability (NON-NEGOTIABLE)
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+Uptime and data consistency are critical. Changes to listings, reviews, or
+integrations MUST preserve data integrity. Graceful degradation and clear
+error handling for external APIs (Google, Apple, Yelp, etc.). No silent
+failures.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Enterprise brands depend on Uberall for their local presence.
+Data corruption or silent sync failures directly harm customer trust and
+revenue.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Scale & Performance
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Design for 1.3M+ locations. Batch operations, pagination, and async processing
+where appropriate. Performance budgets for user-facing features. Consider
+impact on database, APIs, and third-party rate limits.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale**: The platform operates at global scale. Features must perform
+reliably under load without degrading the experience for large customers.
+
+### IV. Integration Safety
+
+External integrations (directory sync, review platforms, social APIs) MUST be
+versioned and backward-compatible. Document breaking changes. Validate data
+before sync. Handle API deprecations proactively.
+
+**Rationale**: Uberall syncs across 125+ directories. Integration bugs can
+cause cascading data issues across customer locations.
+
+### V. AI-Assisted Features
+
+When using AI (e.g., review responses, content suggestions), maintain human
+oversight. AI outputs MUST be reviewable and editable before publication. No
+automated publishing of AI-generated content without explicit user action.
+Document AI usage and limitations.
+
+**Rationale**: AI enhances productivity but brand voice and compliance require
+human control. Automated publishing without approval risks brand damage.
+
+### VI. Test-First & Quality
+
+Critical paths (sync, publish, data integrity) require automated tests.
+Integration tests for external API contracts. Manual QA for multi-location
+workflows and franchise scenarios. Regression tests for high-impact features.
+
+**Rationale**: Enterprise reliability demands verification. Tests catch
+regressions before they reach production and protect customer data.
+
+## Development Workflow
+
+- **Spec-driven development**: Clarify requirements before implementation.
+  Use `/speckit.specify`, `/speckit.plan`, `/speckit.tasks` to structure work.
+- **Incremental delivery**: Ship in phases. Each user story should be
+  independently testable and deployable.
+- **PR traceability**: Pull requests MUST reference the spec and/or plan.
+  Link to the feature branch and relevant documentation.
+
+## Quality Gates
+
+- All PRs MUST verify compliance with this constitution.
+- Critical path changes (sync, integrations, data model) require integration
+  tests.
+- Breaking changes to external contracts require documentation and migration
+  plan.
+- Performance-impacting changes require validation against scale targets.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution guides all technical decisions for Uberall product
+development. Amendments require team review and documentation. Complexity MUST
+be justified against customer value. When in doubt, favor simplicity and
+incremental delivery.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-02-14 | **Last Amended**: 2025-02-14
